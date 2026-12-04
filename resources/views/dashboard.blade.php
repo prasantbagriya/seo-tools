@@ -1,0 +1,22 @@
+@extends('layouts.app')
+@section('title','Overview')
+@section('content')
+<div class="topbar"><div><div class="muted small mb-1">WORKSPACE / OVERVIEW</div><h3 class="fw-bold mb-0">SEO Dashboard</h3><div class="muted mt-1">Monitor website health and grow your organic visibility.</div></div><span class="badge rounded-pill text-bg-light border px-3 py-2"> <i class="bi bi-calendar3 me-1"></i> {{ now()->format('d M Y') }}</span></div>
+@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+<div class="card p-4 mb-4">
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"><div><h5 class="fw-bold mb-1">Run a website audit</h5><div class="muted">Analyze on-page SEO signals for any publicly accessible page.</div></div><span class="badge rounded-pill text-bg-light border">Technical SEO</span></div>
+ <form action="{{ route('audits.store') }}" method="POST" class="row g-2">@csrf<div class="col-md"><input type="url" name="url" class="form-control" placeholder="https://example.com" value="{{ old('url') }}" required></div><div class="col-md-auto"><button class="btn btn-primary px-4 py-2"><i class="bi bi-search me-2"></i>Run SEO Audit</button></div></form>
+ @error('url')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
+</div>
+<div class="row g-3 mb-4">
+ @foreach([['Total Audits',$totalAudits,'bi-globe2'],['Average SEO Score',$averageScore.'%','bi-speedometer2'],['Critical Issues',$criticalIssues,'bi-exclamation-triangle']] as [$label,$value,$icon])
+ <div class="col-md-4"><div class="card p-3 h-100"><div class="d-flex justify-content-between align-items-center"><div><div class="muted small mb-2">{{ $label }}</div><div class="metric">{{ $value }}</div></div><div class="metric-icon"><i class="bi {{ $icon }}"></i></div></div><div class="muted small mt-3">Across saved audit reports</div></div></div>
+ @endforeach
+</div>
+<div class="card p-3" id="modules"><div class="d-flex justify-content-between align-items-center px-2 py-2"><div><h5 class="fw-bold mb-1">Recent site audits</h5><div class="muted small">Your latest website health checks</div></div><span class="badge text-bg-light border">{{ $audits->count() }} reports</span></div>
+ <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="muted small"><th>WEBSITE</th><th>SEO SCORE</th><th>ISSUES</th><th>LAST AUDIT</th><th></th></tr></thead><tbody>
+ @forelse($audits as $audit)<tr><td><div class="fw-semibold">{{ $audit->host }}</div><div class="muted small text-truncate" style="max-width:280px">{{ $audit->url }}</div></td><td><span class="fw-bold {{ $audit->score >= 80 ? 'text-success' : ($audit->score >= 50 ? 'text-warning' : 'text-danger') }}">{{ $audit->score }}/100</span></td><td>{{ data_get($audit->summary,'total_issues',0) }}</td><td class="muted">{{ $audit->created_at->diffForHumans() }}</td><td><a class="btn btn-sm btn-light border" href="{{ route('audits.show',$audit) }}">View report <i class="bi bi-arrow-up-right"></i></a></td></tr>
+ @empty<tr><td colspan="5" class="text-center py-5"><i class="bi bi-clipboard2-data fs-2 muted"></i><div class="fw-semibold mt-2">No audits yet</div><div class="muted">Enter a website URL above to create your first report.</div></td></tr>@endforelse
+ </tbody></table></div></div>
+<div class="row g-3 mt-1">@foreach([['Keyword Research','Discover keywords and search demand','bi-key'],['Rank Tracking','Monitor daily keyword positions','bi-graph-up'],['Backlink Analytics','Explore referring domains and links','bi-link-45deg'],['Competitor Research','Compare competing websites','bi-people']] as [$name,$desc,$icon])<div class="col-md-3"><div class="card p-3 h-100"><div class="metric-icon mb-3"><i class="bi {{ $icon }}"></i></div><div class="fw-semibold">{{ $name }}</div><div class="muted small mt-1">{{ $desc }}</div><span class="badge text-bg-light border mt-3 align-self-start">Provider integration planned</span></div></div>@endforeach</div>
+@endsection
