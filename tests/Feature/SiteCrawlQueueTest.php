@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Jobs\CrawlSiteJob;
 use App\Models\SiteCrawl;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
@@ -11,6 +12,12 @@ use Tests\TestCase;
 class SiteCrawlQueueTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_domain_crawl_is_queued_and_report_page_is_available(): void
     {
