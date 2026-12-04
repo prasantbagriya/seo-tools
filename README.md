@@ -14,6 +14,14 @@ A self-hosted SEO platform with a premium SaaS dashboard and a growing set of te
 - Feature tests for crawl queueing and input validation.
 - GitHub Actions CI for Composer validation, PHP tests and frontend build.
 
+## Newly implemented modules
+
+- DataForSEO keyword suggestions (Keyword Magic-style) and Keyword Ideas, with saved reports and provider-reported metrics.
+- Competitor domain keyword intersection reports from Google organic SERP data.
+- Backlink summary and up to 100 backlink rows per report.
+- Daily rank-check command that queues active keywords at 02:00; scheduler and queue worker must be running.
+- Basic email/password registration, login, logout and authenticated workspace routes.
+
 ## Planned modules
 
 Automated Search Console API sync, keyword volume/difficulty providers, daily rank tracking, backlink analytics, competitor research, scheduled reports, user authentication and multi-workspace SaaS features remain planned. CSV imports use Search Console's measured data; no search volumes or rankings are fabricated. Provider-based metrics require real vendor credentials; the application will not fabricate search volume, SERP positions or backlink counts.
