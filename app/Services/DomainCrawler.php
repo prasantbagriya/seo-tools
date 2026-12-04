@@ -35,7 +35,7 @@ class DomainCrawler
         ]);
 
         [$robotsRules, $sitemaps] = $this->robotsData($client, $origin, $host);
-        $sitemaps = array_slice(array_values(array_unique(array_merge($sitemaps, [$origin.'/sitemap.xml'])), 0, self::MAX_SITEMAPS);
+        $sitemaps = array_slice(array_values(array_unique(array_merge($sitemaps, [$origin.'/sitemap.xml']))), 0, self::MAX_SITEMAPS);
         $queue = [$start];
         foreach ($sitemaps as $sitemap) {
             foreach ($this->sitemapUrls($client, $sitemap, $host, $maxBytes) as $url) {
@@ -216,7 +216,7 @@ class DomainCrawler
     private function sitemapUrls(Client $client, string $sitemap, string $host, int $maxBytes): array
     {
         $normalized = $this->normalize($sitemap);
-        if ($normalized === null || strtolower((string) parse_url($normalized, PHP_URL_HOST)) !== $host) return [];
+        if ($normalized === null || strtolower((string) parse_url($normalized, PHP_URL_HOST)) !== $host || $this->origin($normalized) !== $this->origin('https://'.$host)) return [];
         try {
             $this->assertPublicHost($host);
             $response = $client->get($normalized, ['http_errors' => false, 'stream' => true]);
