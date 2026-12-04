@@ -8,7 +8,7 @@
 <form method="POST" action="{{ route('keywords.store') }}" class="row g-3">@csrf
 <div class="col-lg-4"><label class="form-label">Keyword</label><input class="form-control" name="keyword" placeholder="best seo tools" value="{{ old('keyword') }}" required></div>
 <div class="col-lg-4"><label class="form-label">Your target URL</label><input class="form-control" type="url" name="target_url" placeholder="https://example.com" value="{{ old('target_url') }}" required></div>
-<div class="col-lg-2"><label class="form-label">Location</label><select class="form-select h-100" name="location_code"><option value="2356">India</option><option value="2840">United States</option><option value="2826">United Kingdom</option><option value="2276">Germany</option></select><input type="hidden" name="location_name" value="Selected location"></div>
+<div class="col-lg-2"><label class="form-label">Location</label><select class="form-select h-100" name="location_code"><option value="2356">India</option><option value="2840">United States</option><option value="2826">United Kingdom</option><option value="2276">Germany</option></select></div>
 <div class="col-lg-1"><label class="form-label">Language</label><input class="form-control" name="language_code" value="en" maxlength="2" required></div>
 <div class="col-lg-1"><label class="form-label">Device</label><select class="form-select" name="device"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></div>
 <div class="col-12"><button class="btn btn-primary px-4">Add keyword</button></div>
@@ -16,7 +16,7 @@
 </div>
 <div class="card p-3"><div class="d-flex justify-content-between align-items-center p-2"><div><h5 class="fw-bold mb-1">Tracked keywords</h5><div class="muted small">{{ $keywords->total() }} keywords in this workspace</div></div></div>
 <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="muted small"><th>KEYWORD</th><th>TARGET</th><th>LOCATION / DEVICE</th><th>GOOGLE POSITION</th><th>LAST CHECKED</th><th>ACTIONS</th></tr></thead><tbody>
-@forelse($keywords as $item)@php($snapshot=$item->latestSnapshot->first())
+@forelse($keywords as $item)@php($snapshot=$item->latestSnapshot)
 <tr><td class="fw-semibold">{{ $item->keyword }}</td><td class="text-break" style="max-width:220px">{{ $item->target_domain }}</td><td>{{ $item->location_name }} · {{ ucfirst($item->device) }}</td><td>@if($snapshot)@if($snapshot->position)<span class="fw-bold text-success">#{{ $snapshot->position }}</span>@else<span class="badge text-bg-light border">Not in top 100</span>@endif @else<span class="muted">Not checked</span>@endif</td><td class="muted small">{{ $snapshot?->checked_at?->diffForHumans() ?? '—' }}</td><td><div class="d-flex gap-2"><form method="POST" action="{{ route('keywords.check',$item) }}">@csrf<button class="btn btn-sm btn-outline-primary">Check rank</button></form><form method="POST" action="{{ route('keywords.destroy',$item) }}" onsubmit="return confirm('Remove this keyword?')">@csrf @method('DELETE')<button class="btn btn-sm btn-light border"><i class="bi bi-trash"></i></button></form></div></td></tr>
 @empty<tr><td colspan="6" class="text-center muted py-5">No tracked keywords yet. Add one above to get started.</td></tr>@endforelse
 </tbody></table></div><div class="p-3">{{ $keywords->links() }}</div></div>
