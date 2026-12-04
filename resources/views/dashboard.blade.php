@@ -13,6 +13,16 @@
  <form action="{{ route('crawls.store') }}" method="POST" class="row g-2">@csrf<div class="col-md"><input type="url" name="url" class="form-control" placeholder="https://example.com" value="{{ old('url') }}" required></div><div class="col-md-auto"><button class="btn btn-outline-primary px-4 py-2"><i class="bi bi-diagram-3 me-2"></i>Crawl website</button></div></form>
  @error('url')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
 </div>
+<div class="card p-4 mb-4" id="pagespeed">
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"><div><h5 class="fw-bold mb-1">PageSpeed Insights</h5><div class="muted">Run Google Lighthouse performance and SEO checks for a URL.</div></div><span class="badge text-bg-light border">Google API</span></div>
+ <form action="{{ route('pagespeed.store') }}" method="POST" class="row g-2">@csrf
+ <div class="col-md"><input type="url" name="url" class="form-control" placeholder="https://example.com" value="{{ old('url') }}" required></div>
+ <div class="col-md-2"><select name="strategy" class="form-select"><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div>
+ <div class="col-md-auto"><button class="btn btn-outline-primary px-4 py-2"><i class="bi bi-speedometer2 me-2"></i>Analyze Page</button></div>
+ </form>
+ @error('url')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
+ <div class="muted small mt-2">Requires a Google PageSpeed Insights API key in PAGESPEED_API_KEY.</div>
+</div>
 <div class="row g-3 mb-4">
  @foreach([['Total Audits',$totalAudits,'bi-globe2'],['Average SEO Score',$averageScore.'%','bi-speedometer2'],['Critical Issues',$criticalIssues,'bi-exclamation-triangle']] as [$label,$value,$icon])
  <div class="col-md-4"><div class="card p-3 h-100"><div class="d-flex justify-content-between align-items-center"><div><div class="muted small mb-2">{{ $label }}</div><div class="metric">{{ $value }}</div></div><div class="metric-icon"><i class="bi {{ $icon }}"></i></div></div><div class="muted small mt-3">Across saved audit reports</div></div></div>
