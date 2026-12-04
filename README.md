@@ -10,12 +10,13 @@ A self-hosted SEO platform with a premium SaaS dashboard and a growing set of te
 - Duplicate title and description detection, broken HTTP URL reporting and crawl summaries.
 - Background crawl jobs using Laravel's database queue, crawl status tracking and recent crawl history.
 - Google PageSpeed Insights integration for Lighthouse performance, accessibility, best-practices and SEO scores, plus lab metrics and optional field data.
+- Google Search Console Queries CSV import with query-level clicks, impressions, calculated CTR, impression-weighted average position, summary metrics and saved import history. Supports the standard Queries export columns; imports up to 5,000 rows per file.
 - Feature tests for crawl queueing and input validation.
 - GitHub Actions CI for Composer validation, PHP tests and frontend build.
 
 ## Planned modules
 
-Keyword research, rank tracking, backlink analytics, competitor research, scheduled reports, user authentication and multi-workspace SaaS features are planned. Provider-based metrics require real vendor credentials; the application will not fabricate search volume, SERP positions or backlink counts.
+Automated Search Console API sync, keyword volume/difficulty providers, daily rank tracking, backlink analytics, competitor research, scheduled reports, user authentication and multi-workspace SaaS features remain planned. CSV imports use Search Console's measured data; no search volumes or rankings are fabricated. Provider-based metrics require real vendor credentials; the application will not fabricate search volume, SERP positions or backlink counts.
 
 ## Stack
 
