@@ -35,7 +35,7 @@ class CheckKeywordRankJob implements ShouldQueue
         );
 
         $this->keyword->snapshots()->create($result + [
-            'provider' => 'dataforseo',
+            'provider' => $result['provider'] ?? 'unknown',
             'checked_at' => now(),
         ]);
     }
