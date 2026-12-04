@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\KeywordTarget;
+use App\Models\SearchConsoleImport;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -34,6 +35,41 @@ class KeywordTrackerTest extends TestCase
             'location_name' => 'India',
             'location_code' => 2356,
             'device' => 'mobile',
+        ]);
+    }
+
+    public function test_rank_check_uses_search_console_data_without_paid_credentials(): void
+    {
+        $keyword = KeywordTarget::create([
+            'keyword' => 'best seo tools',
+            'target_url' => 'https://example.com/',
+            'target_domain' => 'example.com',
+            'location_name' => 'India',
+            'location_code' => 2356,
+            'language_code' => 'en',
+            'device' => 'desktop',
+            'status' => 'active',
+        ]);
+
+        SearchConsoleImport::create([
+            'file_name' => 'queries.csv',
+            'rows_count' => 1,
+            'total_clicks' => 12,
+            'total_impressions' => 200,
+            'average_ctr' => 6,
+            'average_position' => 8.4,
+            'rows' => [['query' => 'best seo tools', 'clicks' => 12, 'impressions' => 200, 'ctr' => 6, 'position' => 8.4]],
+        ]);
+
+        config(['seo.dataforseo_login' => null, 'seo.dataforseo_password' => null]);
+
+        $this->post(route('keywords.check', $keyword))->assertRedirect();
+
+        $this->assertDatabaseHas('rank_snapshots', [
+            'keyword_target_id' => $keyword->id,
+            'position' => 8,
+            'provider' => 'google_search_console_import',
+            'serp_feature' => 'search_console_average_position',
         ]);
     }
 
