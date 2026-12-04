@@ -24,7 +24,7 @@ A self-hosted SEO platform with a premium SaaS dashboard and a growing set of te
 
 ## Planned modules
 
-Automated Search Console API sync, keyword volume/difficulty providers, daily rank tracking, backlink analytics, competitor research, scheduled reports, user authentication and multi-workspace SaaS features remain planned. CSV imports use Search Console's measured data; no search volumes or rankings are fabricated. Provider-based metrics require real vendor credentials; the application will not fabricate search volume, SERP positions or backlink counts.
+Search Console API sync, keyword clustering and advanced intent filters, competitor discovery and complete keyword-gap analysis, backlink new/lost history, toxic-link review/disavow workflow, rank history charts, per-user workspace isolation, team roles, billing and scheduled exports remain planned. DataForSEO-backed modules require valid credentials and incur vendor charges. Search Console imports use measured data; the application does not fabricate search volume, SERP positions or backlink counts.
 
 ## Stack
 
