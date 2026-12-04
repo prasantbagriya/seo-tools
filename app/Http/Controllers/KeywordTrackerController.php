@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\KeywordTarget;
+use App\Services\SerpRankProvider;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+use Throwable;
+
+class KeywordTrackerController
+{
+    public function index(): View
+    {
+        $keywords = KeywordTarget::query()->with(['latestSnapshot'])->latest()->paginate(30);
+        return view('keywords.index', compact('keywords'));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'keyword' => ['required', 'string', 'max:255'],
+            'target_url' => ['required', 'url', 'max:2048'],
+            'location_code' => ['required', 'integer', 'min:1'],
+            'location_name' => ['required', 'string', 'max:100'],
+            'language_code' => ['required', 'regex:/^[a-z]{2}$/'],
+            'device' => ['required', 'in:desktop,mobile'],
+        ]);
+        $host = strtolower((string) parse_url($data['target_url'], PHP_URL_HOST));
+        if (! $host || ! preg_match('/^[a-z0-9.-]+$/', $host)) {
+            return back()->withErrors(['target_url' => 'Enter a valid public website URL.'])->withInput();
+        }
+        $data['target_domain'] = preg_replace('/^www\./', '', $host);
+        $data['keyword'] = trim($data['keyword']);
+        KeywordTarget::create($data);
+        return redirect()->route('keywords.index')->with('success', 'Keyword added to rank tracking.');
+    }
+
+    public function check(KeywordTarget $keyword, SerpRankProvider $provider): RedirectResponse
+    {
+        try {
+            $result = $provider->check($keyword->keyword, $keyword->target_domain, $keyword->location_code, $keyword->language_code, $keyword->device);
+            $keyword->snapshots()->create($result + ['provider' => 'dataforseo', 'checked_at' => now()]);
+            return back()->with('success', $result['position'] ? 'Rank updated: position '.$result['position'].'.' : 'Keyword checked. Your domain was not found in the first 100 organic results.');
+        } catch (Throwable $exception) {
+            report($exception);
+            return back()->withErrors(['provider' => $exception->getMessage()]);
+        }
+    }
+
+    public function destroy(KeywordTarget $keyword): RedirectResponse
+    {
+        $keyword->delete();
+        return back()->with('success', 'Keyword removed from tracking.');
+    }
+}
