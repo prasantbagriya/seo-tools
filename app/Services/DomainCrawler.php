@@ -210,7 +210,7 @@ class DomainCrawler
             }
             return [$rules, $sitemaps];
         } catch (\Throwable) {
-            return [[], []];
+            return [['/'], []];
         }
     }
 
