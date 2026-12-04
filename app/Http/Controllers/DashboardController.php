@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\AuditReport;
-use App\\Models\\PageSpeedReport;
-use App\\Models\\SearchConsoleImport;
-use App\\Models\\SiteCrawl;
-use Illuminate\\View\\View;
+use App\Models\AuditReport;
+use App\Models\PageSpeedReport;
+use App\Models\SearchConsoleImport;
+use App\Models\SiteCrawl;
+use Illuminate\View\View;
 
 class DashboardController
 {
