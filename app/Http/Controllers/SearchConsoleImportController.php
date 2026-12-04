@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\SearchConsoleImport;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Str;
-use Illuminate\\View\\View;
+use App\Models\SearchConsoleImport;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
 use RuntimeException;
 use Throwable;
 
@@ -65,7 +65,7 @@ class SearchConsoleImportController
                 throw new RuntimeException('The CSV is empty or has no header row.');
             }
 
-            $headers = array_map(fn ($value) => Str::lower(trim(preg_replace('/^\\xEF\\xBB\\xBF/', '', (string) $value))), $headers);
+            $headers = array_map(fn ($value) => Str::lower(trim(preg_replace('/^\xEF\xBB\xBF/', '', (string) $value))), $headers);
             $aliases = [
                 'query' => ['query', 'top queries', 'top query'],
                 'clicks' => ['clicks'],
