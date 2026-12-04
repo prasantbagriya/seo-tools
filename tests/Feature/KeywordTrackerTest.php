@@ -3,12 +3,19 @@
 namespace Tests\Feature;
 
 use App\Models\KeywordTarget;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class KeywordTrackerTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_keyword_can_be_added_with_location_and_device_settings(): void
     {
