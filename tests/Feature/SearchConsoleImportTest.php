@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\SearchConsoleImport;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
@@ -10,6 +11,12 @@ use Tests\TestCase;
 class SearchConsoleImportTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_search_console_queries_csv_can_be_imported_and_viewed(): void
     {
