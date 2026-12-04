@@ -2,9 +2,10 @@
 
 return [
     'crawler' => [
-        'timeout' => (int) env('SEO_CRAWL_TIMEOUT', 12),
-        'max_bytes' => (int) env('SEO_CRAWL_MAX_BYTES', 2097152),
-        'user_agent' => env('SEO_CRAWLER_USER_AGENT', 'SEOToolkitBot/1.0 (+https://example.com/bot)'),
+        'timeout' => (int) env('SEO_CRAWL_TIMEOUT', 10),
+        'max_bytes' => (int) env('SEO_CRAWL_MAX_BYTES', 1048576),
+        'max_pages' => (int) env('SEO_CRAWL_MAX_PAGES', 25),
+        'user_agent' => env('SEO_CRAWLER_USER_AGENT', 'SEOToolkitBot/1.0 (+technical SEO audit)'),
     ],
     'providers' => [
         'pagespeed_api_key' => env('PAGESPEED_API_KEY'),
