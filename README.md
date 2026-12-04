@@ -41,7 +41,7 @@ Laravel 13, PHP 8.3+, MySQL, Blade, Bootstrap 5, Vite, Laravel Queue, Guzzle and
 
 To enable PageSpeed Insights, enable the PageSpeed Insights API in Google Cloud, create an API key, and set `PAGESPEED_API_KEY` in `.env`.
 
-For a production queue worker, use a process supervisor to keep `php artisan queue:work --tries=1 --timeout=900` running.
+For a production queue worker, use a process supervisor to keep `php artisan queue:work --tries=1 --timeout=900` running. For daily rank tracking, configure the server cron to run `php artisan schedule:run` every minute; the app queues active keyword checks daily at 02:00. Set `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` in `.env` to enable keyword research, competitor reports, backlink reports and live SERP checks. These API requests may incur vendor charges.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
