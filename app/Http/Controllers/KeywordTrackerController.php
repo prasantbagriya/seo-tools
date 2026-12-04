@@ -41,7 +41,7 @@ class KeywordTrackerController
     {
         try {
             $result = $provider->check($keyword->keyword, $keyword->target_domain, $keyword->location_code, $keyword->language_code, $keyword->device);
-            $keyword->snapshots()->create($result + ['provider' => 'dataforseo', 'checked_at' => now()]);
+            $keyword->snapshots()->create($result + ['provider' => $result['provider'] ?? 'unknown', 'checked_at' => now()]);
             return back()->with('success', $result['position'] ? 'Rank updated: position '.$result['position'].'.' : 'Keyword checked. Your domain was not found in the first 100 organic results.');
         } catch (Throwable $exception) {
             report($exception);
