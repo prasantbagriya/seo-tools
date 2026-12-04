@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title','Overview')
 @section('content')
+<div class="mb-3"><a href="{{ route('keywords.index') }}" class="btn btn-outline-primary"><i class="bi bi-graph-up-arrow me-2"></i>Open Keyword Rank Tracker</a></div>
 <div class="topbar"><div><div class="muted small mb-1">WORKSPACE / OVERVIEW</div><h3 class="fw-bold mb-0">SEO Dashboard</h3><div class="muted mt-1">Monitor website health and grow your organic visibility.</div></div><span class="badge rounded-pill text-bg-light border px-3 py-2"> <i class="bi bi-calendar3 me-1"></i> {{ now()->format('d M Y') }}</span></div>
 @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
 <div class="card p-4 mb-4">
