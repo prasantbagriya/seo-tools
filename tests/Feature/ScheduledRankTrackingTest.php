@@ -26,6 +26,7 @@ class ScheduledRankTrackingTest extends TestCase
             'location_code' => 2356, 'language_code' => 'en', 'device' => 'mobile', 'status' => 'paused',
         ]);
 
+        config(['seo.dataforseo_login' => 'test-login', 'seo.dataforseo_password' => 'test-password']);
         Queue::fake();
         $this->artisan('seo:check-ranks')->assertExitCode(0);
         Queue::assertPushed(CheckKeywordRankJob::class, 1);
