@@ -50,10 +50,9 @@
 @empty<tr><td colspan="6" class="text-center muted py-4">No PageSpeed reports yet.</td></tr>@endforelse
 </tbody></table></div></div>
 <div class="row g-3 mt-1">@foreach([['Keyword Research','Discover keywords and search demand','bi-key'],['Rank Tracking','Monitor daily keyword positions','bi-graph-up'],['Backlink Analytics','Explore referring domains and links','bi-link-45deg'],['Competitor Research','Compare competing websites','bi-people']] as [$name,$desc,$icon])<div class="col-md-3"><div class="card p-3 h-100"><div class="metric-icon mb-3"><i class="bi {{ $icon }}"></i></div><div class="fw-semibold">{{ $name }}</div><div class="muted small mt-1">{{ $desc }}</div><span class="badge text-bg-light border mt-3 align-self-start">Provider integration planned</span></div></div>@endforeach</div>
-@endsection
-
 <div class="card p-3 mt-4"><div class="d-flex justify-content-between align-items-center px-2 py-2"><div><h5 class="fw-bold mb-1">Search Console imports</h5><div class="muted small">Imported query performance snapshots</div></div><span class="badge text-bg-light border">{{ $searchConsoleImports->count() }} imports</span></div>
 <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr class="muted small"><th>FILE</th><th>QUERIES</th><th>CLICKS</th><th>IMPRESSIONS</th><th>IMPORTED</th><th></th></tr></thead><tbody>
 @forelse($searchConsoleImports as $import)<tr><td class="fw-semibold">{{ $import->file_name }}</td><td>{{ number_format($import->rows_count) }}</td><td>{{ number_format($import->total_clicks) }}</td><td>{{ number_format($import->total_impressions) }}</td><td class="muted">{{ $import->created_at->diffForHumans() }}</td><td><a class="btn btn-sm btn-light border" href="{{ route('search-console.show',$import) }}">View queries</a></td></tr>
 @empty<tr><td colspan="6" class="text-center muted py-4">No Search Console CSV imports yet.</td></tr>@endforelse
 </tbody></table></div></div>
+@endsection
