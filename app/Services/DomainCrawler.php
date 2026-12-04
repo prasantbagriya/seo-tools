@@ -279,7 +279,8 @@ class DomainCrawler
             if (! in_array($scheme, ['http', 'https'], true) || $host === '' || $uri->getUserInfo() !== '') return null;
             if ($host === 'localhost' || str_ends_with($host, '.localhost')) return null;
             $port = $uri->getPort();
-            if ($port !== null && $port !== 80 && $port !== 443) return null;
+            $defaultPort = $scheme === 'https' ? 443 : 80;
+            if ($port !== null && $port !== $defaultPort) return null;
             $path = $uri->getPath() ?: '/';
             return (string) $uri->withScheme($scheme)->withHost($host)->withPath($path);
         } catch (\Throwable) {
