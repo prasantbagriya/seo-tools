@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageSpeedController;
+use App\Http\Controllers\KeywordTrackerController;
 use App\Http\Controllers\SearchConsoleImportController;
 use App\Http\Controllers\SiteAuditController;
 use App\Http\Controllers\SiteCrawlController;
@@ -16,3 +17,8 @@ Route::post('/pagespeed', [PageSpeedController::class, 'store'])->middleware('th
 Route::get('/pagespeed/{pageSpeedReport}', [PageSpeedController::class, 'show'])->name('pagespeed.show');
 Route::post('/search-console/imports', [SearchConsoleImportController::class, 'store'])->middleware('throttle:5,1')->name('search-console.store');
 Route::get('/search-console/imports/{searchConsoleImport}', [SearchConsoleImportController::class, 'show'])->name('search-console.show');
+
+Route::get('/keywords', [KeywordTrackerController::class, 'index'])->name('keywords.index');
+Route::post('/keywords', [KeywordTrackerController::class, 'store'])->middleware('throttle:20,1')->name('keywords.store');
+Route::post('/keywords/{keyword}/check', [KeywordTrackerController::class, 'check'])->middleware('throttle:10,1')->name('keywords.check');
+Route::delete('/keywords/{keyword}', [KeywordTrackerController::class, 'destroy'])->name('keywords.destroy');
