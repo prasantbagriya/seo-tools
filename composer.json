@@ -3,7 +3,11 @@
   "name": "prasantbagriya/seo-toolkit",
   "type": "project",
   "description": "Self-hosted SEO toolkit built with Laravel 13",
-  "keywords": ["laravel", "seo", "site-audit"],
+  "keywords": [
+    "laravel",
+    "seo",
+    "site-audit"
+  ],
   "license": "MIT",
   "require": {
     "php": "^8.3",
@@ -28,7 +32,11 @@
       "Database\\Seeders\\": "database/seeders/"
     }
   },
-  "autoload-dev": { "psr-4": { "Tests\\": "tests/" } },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
   "scripts": {
     "post-autoload-dump": [
       "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
@@ -43,11 +51,21 @@
     ],
     "dev": [
       "Composer\\Config::disableProcessTimeout",
-      "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"npm run dev\" --names=server,queue,vite --kill-others"
+      "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:work --tries=1 --timeout=900\" \"npm run dev\" --names=server,queue,vite --kill-others"
     ],
-    "test": ["@php artisan config:clear --ansi", "@php artisan test"]
+    "test": [
+      "@php artisan config:clear --ansi",
+      "@php artisan test"
+    ]
   },
-  "config": { "optimize-autoloader": true, "preferred-install": "dist", "sort-packages": true, "allow-plugins": { "php-http/discovery": true } },
+  "config": {
+    "optimize-autoloader": true,
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  },
   "minimum-stability": "stable",
   "prefer-stable": true
 }
