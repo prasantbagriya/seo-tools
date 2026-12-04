@@ -24,7 +24,7 @@ class SearchConsoleImportTest extends TestCase
         $response->assertRedirect(route('search-console.show', $import));
         $this->assertSame(20, $import->total_clicks);
         $this->assertSame(300, $import->total_impressions);
-        $this->assertEquals(6.67, (float) $import->average_ctr);
+        $this->assertEqualsWithDelta(6.6667, (float) $import->average_ctr, 0.0001);
         $this->assertEquals(6.5, (float) $import->average_position);
         $this->assertCount(2, $import->rows);
 
