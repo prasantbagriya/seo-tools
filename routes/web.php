@@ -1,11 +1,11 @@
 <?php
 
-use App\\Http\\Controllers\\DashboardController;
-use App\\Http\\Controllers\\PageSpeedController;
-use App\\Http\\Controllers\\SearchConsoleImportController;
-use App\\Http\\Controllers\\SiteAuditController;
-use App\\Http\\Controllers\\SiteCrawlController;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PageSpeedController;
+use App\Http\Controllers\SearchConsoleImportController;
+use App\Http\Controllers\SiteAuditController;
+use App\Http\Controllers\SiteCrawlController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', DashboardController::class)->name('dashboard');
 Route::post('/audits', [SiteAuditController::class, 'store'])->middleware('throttle:5,1')->name('audits.store');
