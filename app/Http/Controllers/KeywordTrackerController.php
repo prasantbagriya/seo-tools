@@ -42,7 +42,7 @@ class KeywordTrackerController
         try {
             $result = $provider->check($keyword->keyword, $keyword->target_domain, $keyword->location_code, $keyword->language_code, $keyword->device);
             $keyword->snapshots()->create($result + ['provider' => $result['provider'] ?? 'unknown', 'checked_at' => now()]);
-            return back()->with('success', $result['position'] ? 'Rank updated: position '.$result['position'].'.' : 'Keyword checked. Your domain was not found in the first 100 organic results.');
+            $message = ($result['provider'] ?? '') === 'google_search_console_import'\n                ? 'Google Search Console average position saved: '.$result['position'].'. This is not a live SERP rank.'\n                : ($result['position'] ? 'Live SERP rank updated: position '.$result['position'].'.' : 'Keyword checked. Your domain was not found in the first 100 organic results.');\n            return back()->with('success', $message);
         } catch (Throwable $exception) {
             report($exception);
             return back()->withErrors(['provider' => $exception->getMessage()]);
