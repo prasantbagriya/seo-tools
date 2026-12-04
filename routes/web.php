@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageSpeedController;
 use App\Http\Controllers\KeywordTrackerController;
 use App\Http\Controllers\SearchConsoleImportController;
+use App\Http\Controllers\SeoResearchController;
 use App\Http\Controllers\SiteAuditController;
 use App\Http\Controllers\SiteCrawlController;
 use Illuminate\Support\Facades\Route;
@@ -22,3 +23,11 @@ Route::get('/keywords', [KeywordTrackerController::class, 'index'])->name('keywo
 Route::post('/keywords', [KeywordTrackerController::class, 'store'])->middleware('throttle:20,1')->name('keywords.store');
 Route::post('/keywords/{keyword}/check', [KeywordTrackerController::class, 'check'])->middleware('throttle:10,1')->name('keywords.check');
 Route::delete('/keywords/{keyword}', [KeywordTrackerController::class, 'destroy'])->name('keywords.destroy');
+
+Route::prefix('research')->name('research.')->group(function () {
+    Route::get('/', [SeoResearchController::class, 'index'])->name('index');
+    Route::post('/keywords', [SeoResearchController::class, 'keywords'])->middleware('throttle:10,1')->name('keywords');
+    Route::post('/competitor', [SeoResearchController::class, 'competitor'])->middleware('throttle:10,1')->name('competitor');
+    Route::post('/backlinks', [SeoResearchController::class, 'backlinks'])->middleware('throttle:5,1')->name('backlinks');
+    Route::get('/reports/{report}', [SeoResearchController::class, 'show'])->name('show');
+});
