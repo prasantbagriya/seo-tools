@@ -38,7 +38,7 @@ class DomainCrawler
         $sitemaps = array_slice(array_values(array_unique(array_merge($sitemaps, [$origin.'/sitemap.xml']))), 0, self::MAX_SITEMAPS);
         $queue = [$start];
         foreach ($sitemaps as $sitemap) {
-            foreach ($this->sitemapUrls($client, $sitemap, $host, $maxBytes) as $url) {
+            foreach ($this->sitemapUrls($client, $sitemap, $host, $origin, $maxBytes) as $url) {
                 if (count($queue) >= $maxPages) break 2;
                 $queue[] = $url;
             }
@@ -213,10 +213,10 @@ class DomainCrawler
         }
     }
 
-    private function sitemapUrls(Client $client, string $sitemap, string $host, int $maxBytes): array
+    private function sitemapUrls(Client $client, string $sitemap, string $host, string $origin, int $maxBytes): array
     {
         $normalized = $this->normalize($sitemap);
-        if ($normalized === null || strtolower((string) parse_url($normalized, PHP_URL_HOST)) !== $host || $this->origin($normalized) !== $this->origin('https://'.$host)) return [];
+        if ($normalized === null || strtolower((string) parse_url($normalized, PHP_URL_HOST)) !== $host || $this->origin($normalized) !== $origin) return [];
         try {
             $this->assertPublicHost($host);
             $response = $client->get($normalized, ['http_errors' => false, 'stream' => true]);
