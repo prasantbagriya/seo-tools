@@ -23,7 +23,9 @@
 - Provider adapters with normalized response contracts and usage/cost tracking
 
 ## Phase 4 — Rank tracking & competitors
-- Scheduled keyword position tracking by country, city, device and search engine
+- [x] Keyword target management with domain, location, language and device settings
+- [x] On-demand Google organic rank checks through DataForSEO with persisted position snapshots (credentials required)
+- [ ] Scheduled keyword position tracking by country, city, device and search engine
 - Competitor domain discovery and keyword gap reports
 - Visibility and ranking distribution charts
 
