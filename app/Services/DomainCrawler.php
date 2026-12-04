@@ -214,7 +214,7 @@ class DomainCrawler
         }
     }
 
-    private function sitemapUrls(Client $client, string $sitemap, string $host, string $origin, int $maxBytes): array
+    private function sitemapUrls(Client $client, string $sitemap, string $host, string $origin, int $maxBytes, int $depth = 0): array
     {
         $normalized = $this->normalize($sitemap);
         if ($normalized === null || strtolower((string) parse_url($normalized, PHP_URL_HOST)) !== $host || $this->origin($normalized) !== $origin) return [];
@@ -238,7 +238,7 @@ class DomainCrawler
             $urls = [];
             foreach ($xpath->query('//*[local-name()="url"]/*[local-name()="loc"]') ?: [] as $node) {
                 $url = $this->normalize(trim($node->textContent));
-                if ($url !== null && strtolower((string) parse_url($url, PHP_URL_HOST)) === $host) $urls[] = $url;
+                if ($url !== null && strtolower((string) parse_url($url, PHP_URL_HOST)) === $host && $this->origin($url) === $origin) $urls[] = $url;
             }
             return array_slice(array_values(array_unique($urls)), 0, 100);
         } catch (\Throwable) {
