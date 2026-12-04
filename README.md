@@ -1,32 +1,33 @@
 # SEO Toolkit — Laravel 13
 
-A self-hosted SEO platform inspired by the workflows of professional SEO suites.
+A self-hosted SEO platform with a premium SaaS dashboard and a growing set of technical SEO workflows.
 
-## Product scope
+## Implemented in the repository
 
-- **Site Audit:** crawl public pages, inspect titles/descriptions/headings/canonical/robots directives, image alt text, links, status codes, duplicate metadata and sitemap discovery.
-- **On-page SEO:** page-level recommendations and issue prioritization.
-- **Keyword Research:** provider-ready keyword metrics integration (requires a data provider/API key).
-- **Rank Tracking:** scheduled keyword-position collection through a compliant search data provider.
-- **Backlink Analysis:** provider-ready referring-domain and backlink metrics (requires a data provider/API key).
-- **Competitor Projects:** compare domains and tracked keywords.
-- **Reports:** project audit history and export-ready findings.
-- **Workspace:** authentication, projects, crawl jobs, settings and dashboard.
+- Laravel 13 / PHP 8.3 application foundation, Blade dashboard and MySQL persistence.
+- Single-page technical audit: HTTP status, title and description presence/length, H1 count, canonical URL, robots noindex, image alt attributes, links and approximate visible word count.
+- Saved audit history, weighted issue score and severity-based recommendations.
+- Environment-based configuration for PageSpeed, keyword, SERP and backlink data providers.
+
+## Planned modules
+
+Full-domain crawling, sitemap and robots.txt analysis, duplicate metadata, broken-link checks, PageSpeed/Core Web Vitals, keyword research, rank tracking, backlink analytics, competitor research, scheduled reports, authentication and multi-workspace SaaS features are planned. Provider-based metrics require real vendor credentials; the application will not fabricate search volume, SERP positions or backlink counts.
 
 ## Stack
 
-Laravel 13, PHP 8.3+, MySQL, Blade, Bootstrap 5, Laravel Queue, Guzzle, Symfony DomCrawler, Chart.js.
-
-## Status
-
-Repository was empty at kickoff. This commit establishes the product scope. The next commits add the Laravel application scaffold and a working first-party technical site auditor. Third-party search volume, SERP, backlink and rank data are intentionally provider-backed; they cannot be truthfully generated without licensed data APIs.
+Laravel 13, PHP 8.3+, MySQL, Blade, Bootstrap 5, Vite, Laravel Queue, Guzzle and DOM/XPath.
 
 ## Local setup
 
-1. Install PHP 8.3+, Composer, Node.js and MySQL.
-2. Run `composer install` and `npm install`.
-3. Copy `.env.example` to `.env`, configure the database and run `php artisan key:generate`.
-4. Run `php artisan migrate --seed`.
-5. Run `php artisan serve` and `npm run dev`.
+1. Install PHP 8.3+ with mbstring, dom, xml and curl extensions, Composer, Node.js and MySQL.
+2. Create a MySQL database named seo_toolkit.
+3. Run composer install and npm install.
+4. Copy .env.example to .env, set database credentials and run php artisan key:generate.
+5. Run php artisan migrate --seed.
+6. Run npm run dev and php artisan serve.
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for implementation phases and provider integration notes.
+See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Important security note
+
+The first auditor blocks common private/local IP targets and does not automatically follow redirects. This is a development baseline, not a production-grade crawler boundary. Before public deployment, route crawler traffic through an egress proxy that enforces IPv4/IPv6 and DNS-rebinding protections, plus robots.txt, rate limits, crawl budgets and per-workspace authorization.
