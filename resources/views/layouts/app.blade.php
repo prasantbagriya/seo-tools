@@ -33,7 +33,7 @@
   <a class="side-link" href="{{ route('dashboard') }}"><i class="bi bi-search"></i><span>Site Audit</span></a>
   <a class="side-link" href="{{ route('dashboard') }}#pagespeed"><i class="bi bi-speedometer2"></i><span>PageSpeed</span></a>
   <a class="side-link" href="#modules"><i class="bi bi-key"></i><span>Keyword Research</span></a>
-  <a class="side-link" href="#modules"><i class="bi bi-graph-up"></i><span>Rank Tracking</span></a>
+  <a class="side-link" href="{{ route('keywords.index') }}"><i class="bi bi-graph-up"></i><span>Rank Tracking</span></a>
   <a class="side-link" href="#modules"><i class="bi bi-link-45deg"></i><span>Backlink Analytics</span></a>
   <a class="side-link" href="#modules"><i class="bi bi-people"></i><span>Competitor Research</span></a>
   <div class="nav-label">Manage</div>
