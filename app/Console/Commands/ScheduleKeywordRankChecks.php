@@ -13,6 +13,11 @@ class ScheduleKeywordRankChecks extends Command
 
     public function handle(): int
     {
+        if (! config('seo.dataforseo_login') || ! config('seo.dataforseo_password')) {
+            $this->error('Set DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD before scheduling rank checks.');
+            return self::FAILURE;
+        }
+
         $queued = 0;
         KeywordTarget::query()->where('status', 'active')->orderBy('id')->chunkById(100, function ($keywords) use (&$queued) {
             foreach ($keywords as $keyword) {
