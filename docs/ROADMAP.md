@@ -4,14 +4,17 @@
 - [x] Laravel 13 project skeleton and premium dashboard shell
 - [x] Single-page HTML audit: HTTP status, title, description, H1, canonical, robots noindex, image alt, links and approximate word count
 - [x] Persist audit history and render an issue report
-- [ ] Add automated tests, authentication, workspace ownership and queue-backed jobs
+- [x] Add automated tests and queue-backed domain crawl jobs
+- [ ] Add authentication and workspace ownership
 - [x] Bounded same-host domain crawler MVP (25-page cap), basic robots.txt disallow handling, missing metadata, duplicate title values and HTTP error detection\n- [ ] Sitemap discovery, full internal-link edge mapping, robust robots.txt group parsing and queued crawl jobs
 
 ## Phase 2 — Technical & on-page SEO
 - Crawl configuration (page limits, allowed paths, crawl delay)
-- Core Web Vitals and Lighthouse data via Google PageSpeed Insights
+- [x] Lighthouse category scores and lab metrics via Google PageSpeed Insights API
+- [ ] Historical Core Web Vitals trend charts and scheduled comparisons
 - Structured data / JSON-LD validation, hreflang, Open Graph, pagination and redirect chains
-- XML sitemap and robots.txt inspection
+- [x] XML sitemap URL discovery and basic robots.txt disallow inspection
+- [ ] Dedicated sitemap and robots.txt diagnostics UI
 - CSV/PDF exports and scheduled audit reports
 
 ## Phase 3 — Keyword research & SERP
