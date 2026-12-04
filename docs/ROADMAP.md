@@ -5,7 +5,7 @@
 - [x] Single-page HTML audit: HTTP status, title, description, H1, canonical, robots noindex, image alt, links and approximate word count
 - [x] Persist audit history and render an issue report
 - [x] Add automated tests and queue-backed domain crawl jobs
-- [ ] Add authentication and workspace ownership
+- [x] Add basic registration/login/logout and authenticated routes (per-user data isolation still pending)
 - [x] Bounded same-host domain crawler MVP (25-page cap), basic robots.txt disallow handling, missing metadata, duplicate title values and HTTP error detection\n- [ ] Sitemap discovery, full internal-link edge mapping, robust robots.txt group parsing and queued crawl jobs
 
 ## Phase 2 — Technical & on-page SEO
@@ -18,20 +18,23 @@
 - CSV/PDF exports and scheduled audit reports
 
 ## Phase 3 — Keyword research & SERP
-- Keyword discovery, related terms, search volume, CPC, competition and trend history
-- SERP snapshots, location/device/language targeting and keyword clustering
-- Provider adapters with normalized response contracts and usage/cost tracking
+- [x] Keyword suggestions / Keyword Magic-style phrase expansion through DataForSEO
+- [x] Keyword Ideas with location and language settings
+- [x] Save provider keyword reports with search volume, CPC and competition when returned
+- [ ] Keyword clustering, advanced filters, bulk seeds and trend history
 
 ## Phase 4 — Rank tracking & competitors
 - [x] Keyword target management with domain, location, language and device settings
 - [x] On-demand Google organic rank checks through DataForSEO with persisted position snapshots (credentials required)
-- [ ] Scheduled keyword position tracking by country, city, device and search engine
-- Competitor domain discovery and keyword gap reports
-- Visibility and ranking distribution charts
+- [x] Daily scheduled rank-check command dispatching queued checks (scheduler and queue worker required)
+- [x] Competitor domain keyword intersection report through DataForSEO
+- [ ] Competitor discovery, missing/weak keyword gap and visibility charts
 
 ## Phase 5 — Backlink analytics & SaaS
-- Referring domains, new/lost links, anchors and link attributes through a licensed backlink index
-- Multi-workspace roles, subscriptions, quotas, API access and white-label reports
+- [x] Backlink summary and backlink rows through DataForSEO
+- [ ] New/lost backlink history, toxic-link review and disavow workflow
+- [x] Basic authentication
+- [ ] Per-user workspace ownership/isolation, roles, subscriptions, quotas, API access and white-label reports
 
 ## Data provider reality
 
