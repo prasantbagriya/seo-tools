@@ -25,8 +25,8 @@
 
 ## Phase 4 — Rank tracking & competitors
 - [x] Keyword target management with domain, location, language and device settings
-- [x] On-demand Google organic rank checks through DataForSEO with persisted position snapshots (credentials required)
-- [x] Daily scheduled rank-check command dispatching queued checks (scheduler and queue worker required)
+- [x] Rank snapshots from imported Google Search Console query average positions without paid credentials (not live SERP)
+- [x] Daily scheduled rank-check command dispatching queued checks (Search Console import source by default; optional live SERP source)
 - [x] Competitor domain keyword intersection report through DataForSEO
 - [ ] Competitor discovery, missing/weak keyword gap and visibility charts
 
@@ -38,7 +38,7 @@
 
 ## Data provider reality
 
-Google does not expose universal organic keyword search volume, a complete backlink index, or unrestricted Google rank results through a free general-purpose API. These features must use a configured third-party provider (for example, an approved SERP, keyword or backlink data vendor) or user-supplied Search Console data. The application must label unavailable metrics as unavailable rather than invent values.
+Google does not expose universal organic keyword search volume, a complete backlink index, or unrestricted Google rank results through a free general-purpose API. These features must use a configured third-party provider (for example, an approved SERP, keyword or backlink data vendor) or user-supplied Search Console data. Search Console average position is not equivalent to a fresh, location/device-specific SERP scrape. The app does not scrape Google result pages directly because that approach is fragile and may violate search-engine terms or trigger blocking. The application must label unavailable metrics as unavailable rather than invent values.
 
 ## Security requirements before production
 
