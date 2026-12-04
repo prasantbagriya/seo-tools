@@ -25,7 +25,6 @@ class KeywordTrackerController
             'keyword' => ['required', 'string', 'max:255'],
             'target_url' => ['required', 'url', 'max:2048'],
             'location_code' => ['required', 'integer', 'min:1'],
-            'location_name' => ['required', 'string', 'max:100'],
             'language_code' => ['required', 'regex:/^[a-z]{2}$/'],
             'device' => ['required', 'in:desktop,mobile'],
         ]);
