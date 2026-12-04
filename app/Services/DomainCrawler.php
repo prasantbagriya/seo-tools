@@ -195,6 +195,7 @@ class DomainCrawler
         try {
             $this->assertPublicHost($host);
             $response = $client->get($origin.'/robots.txt', ['http_errors' => false]);
+            if ($response->getStatusCode() >= 500) return [['/'], []];
             if ($response->getStatusCode() !== 200) return [[], []];
             $rules = [];
             $sitemaps = [];
@@ -225,6 +226,15 @@ class DomainCrawler
             $dom = new DOMDocument();
             if (! @$dom->loadXML($xml, LIBXML_NONET | LIBXML_NOWARNING | LIBXML_NOERROR)) return [];
             $xpath = new DOMXPath($dom);
+            if ($depth < 2 && $xpath->query('/*[local-name()="sitemapindex"]')->length > 0) {
+                $nested = [];
+                foreach ($xpath->query('//*[local-name()="sitemap"]/*[local-name()="loc"]') ?: [] as $node) {
+                    $nestedUrl = trim($node->textContent);
+                    if ($nestedUrl !== '') $nested = array_merge($nested, $this->sitemapUrls($client, $nestedUrl, $host, $origin, $maxBytes, $depth + 1));
+                    if (count($nested) >= 100) break;
+                }
+                return array_slice(array_values(array_unique($nested)), 0, 100);
+            }
             $urls = [];
             foreach ($xpath->query('//*[local-name()="url"]/*[local-name()="loc"]') ?: [] as $node) {
                 $url = $this->normalize(trim($node->textContent));
@@ -268,6 +278,8 @@ class DomainCrawler
             $host = strtolower($uri->getHost());
             if (! in_array($scheme, ['http', 'https'], true) || $host === '' || $uri->getUserInfo() !== '') return null;
             if ($host === 'localhost' || str_ends_with($host, '.localhost')) return null;
+            $port = $uri->getPort();
+            if ($port !== null && $port !== 80 && $port !== 443) return null;
             $path = $uri->getPath() ?: '/';
             return (string) $uri->withScheme($scheme)->withHost($host)->withPath($path);
         } catch (\Throwable) {
