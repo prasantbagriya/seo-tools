@@ -9,6 +9,7 @@ class PageSpeedService
 {
     public function analyze(string $url, string $strategy): array
     {
+        $this->assertPublicUrl($url);
         $key = config('seotoolkit.providers.pagespeed_api_key');
         if (! $key) throw new RuntimeException('Configure PAGESPEED_API_KEY before running a PageSpeed test.');
 
@@ -44,5 +45,30 @@ class PageSpeedService
             ],
             'field_data' => data_get($data, 'loadingExperience.metrics', []),
         ];
+    }
+
+    private function assertPublicUrl(string $url): void
+    {
+        $parts = parse_url($url);
+        $host = strtolower((string) ($parts['host'] ?? ''));
+        $scheme = strtolower((string) ($parts['scheme'] ?? ''));
+        if (! in_array($scheme, ['http', 'https'], true) || $host === '' || $host === 'localhost' || str_ends_with($host, '.localhost') || isset($parts['user']) || isset($parts['pass'])) {
+            throw new RuntimeException('Only public HTTP(S) URLs are supported.');
+        }
+
+        if (isset($parts['port']) && (int) $parts['port'] !== ($scheme === 'https' ? 443 : 80)) {
+            throw new RuntimeException('Only standard HTTP and HTTPS ports are supported.');
+        }
+
+        $ips = filter_var($host, FILTER_VALIDATE_IP) ? [$host] : array_values(array_filter(array_map(
+            fn ($record) => $record['ip'] ?? $record['ipv6'] ?? null,
+            dns_get_record($host, DNS_A | DNS_AAAA) ?: [],
+        )));
+        if ($ips === []) throw new RuntimeException('The target host could not be resolved.');
+        foreach ($ips as $ip) {
+            if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                throw new RuntimeException('Private or reserved network targets are not allowed.');
+            }
+        }
     }
 }
