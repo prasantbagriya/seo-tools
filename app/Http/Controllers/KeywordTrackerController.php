@@ -6,8 +6,6 @@ use App\Models\KeywordTarget;
 use App\Services\SerpRankProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Throwable;
 
@@ -33,6 +31,7 @@ class KeywordTrackerController
             return back()->withErrors(['target_url' => 'Enter a valid public website URL.'])->withInput();
         }
         $data['target_domain'] = preg_replace('/^www\./', '', $host);
+        $data['location_name'] = [2356 => 'India', 2840 => 'United States', 2826 => 'United Kingdom', 2276 => 'Germany'][$data['location_code']] ?? 'Custom location';
         $data['keyword'] = trim($data['keyword']);
         KeywordTarget::create($data);
         return redirect()->route('keywords.index')->with('success', 'Keyword added to rank tracking.');
