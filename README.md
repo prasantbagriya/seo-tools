@@ -2,16 +2,19 @@
 
 A self-hosted SEO platform with a premium SaaS dashboard and a growing set of technical SEO workflows.
 
-## Implemented in the repository
+## Implemented
 
-- Laravel 13 / PHP 8.3 application foundation, Blade dashboard and MySQL persistence.
+- Laravel 13 / PHP 8.3 foundation, Blade dashboard and MySQL persistence.
 - Single-page technical audit: HTTP status, title and description presence/length, H1 count, canonical URL, robots noindex, image alt attributes, links and approximate visible word count.
-- Saved audit history, weighted issue score and severity-based recommendations.\n- Bounded same-domain crawler MVP (up to 25 HTML pages), basic robots.txt disallow handling, missing title/description checks, duplicate title detection and HTTP error reporting.
-- Environment-based configuration for PageSpeed, keyword, SERP and backlink data providers.
+- Multi-page same-host crawler with a configurable page cap, bounded response size, robots.txt disallow handling, sitemap URL discovery, and title/description/H1/canonical/noindex/image-alt checks.
+- Duplicate title and description detection, broken HTTP URL reporting and crawl summaries.
+- Background crawl jobs using Laravel's database queue, crawl status tracking and recent crawl history.
+- Feature tests for crawl queueing and input validation.
+- GitHub Actions CI for Composer validation, PHP tests and frontend build.
 
 ## Planned modules
 
-Sitemap discovery, robust robots.txt parsing, queued large-scale crawling, full internal-link graph analysis, PageSpeed/Core Web Vitals, keyword research, rank tracking, backlink analytics, competitor research, scheduled reports, authentication and multi-workspace SaaS features remain planned. Provider-based metrics require real vendor credentials; the application will not fabricate search volume, SERP positions or backlink counts.
+PageSpeed/Core Web Vitals, keyword research, rank tracking, backlink analytics, competitor research, scheduled reports, user authentication and multi-workspace SaaS features are planned. Provider-based metrics require real vendor credentials; the application will not fabricate search volume, SERP positions or backlink counts.
 
 ## Stack
 
@@ -20,14 +23,16 @@ Laravel 13, PHP 8.3+, MySQL, Blade, Bootstrap 5, Vite, Laravel Queue, Guzzle and
 ## Local setup
 
 1. Install PHP 8.3+ with mbstring, dom, xml and curl extensions, Composer, Node.js and MySQL.
-2. Create a MySQL database named seo_toolkit.
-3. Run composer install and npm install.
-4. Copy .env.example to .env, set database credentials and run php artisan key:generate.
-5. Run php artisan migrate --seed.
-6. Run npm run dev and php artisan serve.
+2. Create a MySQL database named `seo_toolkit`.
+3. Run `composer install` and `npm install`.
+4. Copy `.env.example` to `.env`, set database credentials and run `php artisan key:generate`.
+5. Run `php artisan migrate`.
+6. Run `npm run dev` and `composer dev` (starts the web server, queue worker and Vite).
+
+For a production queue worker, use a process supervisor to keep `php artisan queue:work --tries=1 --timeout=900` running.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Domain crawler MVP\n\nOpen the dashboard and use **Full website crawl**. The current synchronous crawler is deliberately capped at 25 same-host HTML pages per run. It records pages with HTTP errors, missing titles/descriptions and duplicate title values. Redirects are not followed. The initial robots.txt parser supports basic `User-agent: *` / `Disallow` rules only; it is not yet a complete robots implementation.\n\n## Important security note
+## Important security note
 
-The first auditor blocks common private/local IP targets and does not automatically follow redirects. This is a development baseline, not a production-grade crawler boundary. Before public deployment, route crawler traffic through an egress proxy that enforces IPv4/IPv6 and DNS-rebinding protections, plus robots.txt, rate limits, crawl budgets and per-workspace authorization.
+The crawler restricts URLs to HTTP(S), same-host crawling, checks DNS answers for private/reserved IPs, caps pages and response bytes, disables redirects and reads basic robots.txt rules. DNS validation followed by a separate HTTP connection cannot fully prevent DNS rebinding. Before public deployment, route crawler traffic through an egress proxy that enforces IPv4/IPv6 and DNS-rebinding protections, and add per-user authorization, rate limits, crawl budgets and monitoring.
