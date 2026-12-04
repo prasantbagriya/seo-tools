@@ -33,7 +33,7 @@ body{background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,s
 <a class="side-link" href="{{ route('keywords.index') }}"><i class="bi bi-graph-up"></i><span>Rank Tracking</span></a>
 <a class="side-link" href="{{ route('research.index') }}"><i class="bi bi-link-45deg"></i><span>Backlink Analytics / Audit</span></a>
 <a class="side-link" href="{{ route('research.index') }}"><i class="bi bi-people"></i><span>Competitor Research</span></a>
-<div class="position-absolute bottom-0 start-0 p-3 small text-secondary">SEO Toolkit <span class="d-block">Laravel 13</span></div>
+<div class="position-absolute bottom-0 start-0 p-3 small text-secondary w-100"><div class="text-white mb-2">{{ auth()->user()->name }}</div><form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-sm btn-outline-light">Sign out</button></form><span class="d-block mt-2">SEO Toolkit · Laravel 13</span></div>
 </aside><main class="main">@yield('content')</main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>@stack('scripts')
 </body></html>
